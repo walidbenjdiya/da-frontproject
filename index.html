@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>afriquia_monetique</title>
+
+    <style>
+      .loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #0b2545 0%, #134074 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+        z-index: 9999;
+      }
+
+      .loading-screen.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .loading-logo-afriquia,
+      .loading-logo-gaz {
+        width: 150px;
+        height: auto;
+        margin-bottom: 16px;
+      }
+
+      .loading-subtext {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 16px;
+        margin-top: 10px;
+      }
+
+      .loading-spinner-afriquia,
+      .loading-spinner-gaz {
+        margin-top: 20px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top: 4px solid white;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+      }
+
+      .loading-ribbon {
+        position: absolute;
+        opacity: 0.2;
+        width: 400px;
+        height: 400px;
+      }
+
+      .ribbon-top-right {
+        top: -100px;
+        right: -100px;
+        transform: rotate(45deg);
+      }
+
+      .ribbon-bottom-left {
+        bottom: -100px;
+        left: -100px;
+        transform: rotate(225deg);
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+    </style>
+  </head>
+
+  <body>
+    <!-- Afriquia loader -->
+    <div id="loading-afriquia" class="loading-screen">
+      <img src="/src/assets/logo/header-left-bg-interne-page.png" class="loading-ribbon ribbon-top-right" />
+      <img src="/src/assets/logo/header-left-bg-interne-page.png" class="loading-ribbon ribbon-bottom-left" />
+      <img src="/src/assets/logo/LoadingLogo.png" class="loading-logo-afriquia" />
+      <div class="loading-subtext">Système d'Analyse et Alerte Intelligent</div>
+      <div class="loading-spinner-afriquia"></div>
+    </div>
+
+    <!-- Gaz loader -->
+    <div id="loading-gaz" class="loading-screen">
+      <img src="/src/assets/logo/header-left-bg-interne-page.png" class="loading-ribbon ribbon-top-right" />
+      <img src="/src/assets/logo/header-left-bg-interne-page.png" class="loading-ribbon ribbon-bottom-left" />
+      <img src="/src/assets/logo/LoadingLogoGaz.png" class="loading-logo-gaz" />
+      <div class="loading-subtext">Chargement Afriquia Gaz...</div>
+      <div class="loading-spinner-gaz"></div>
+    </div>
+
+    <!-- ONLY ONE ROOT HERE -->
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
