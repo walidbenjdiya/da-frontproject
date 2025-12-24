@@ -1,7 +1,7 @@
 // src/utils/apiHelperFeed.js
 
 // 🔵 FeedCall BASE URL
-const FEED_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const FEED_BASE_URL = import.meta.env.VITE_API_BASE_URL_feed;
 
 // -----------------------------
 // 🚀 FEEDCall SWR Fetcher

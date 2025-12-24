@@ -147,7 +147,7 @@ export default function Header({
     { path: "/monetique/OverView", label: "Vue 360°", icon: Gauge },
     { path: "/monetique/feed", label: "Fil d'Actualités", icon: ListIcon },
     { path: "/monetique/anomalie", label: "Anomalie", icon: ShieldAlert },
-    { path: "/monetique/recommendation", label: "Recommandation", icon: Sparkles },
+    { path: "/monetique/recommandation", label: "Recommandation", icon: Sparkles },
     { path: "/monetique/prevision", label: "Prévisions", icon: LineChart },
     { path: "/monetique/chatbot", label: "Assistant IA", icon: MessageCircle },
   ];

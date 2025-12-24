@@ -45,11 +45,11 @@ function CustomTooltip({ active, payload, label }) {
       </Typography>
 
       <Typography fontSize={12} color="#1976d2">
-        Actuel : {data.caMoisActuel.toLocaleString("fr-FR")} DH
+        Actuel : {data?.caMoisActuel.toLocaleString("fr-FR")} DH
       </Typography>
 
       <Typography fontSize={12} color="#9ca3af">
-        Précédent : {data.caMoisPrec.toLocaleString("fr-FR")} DH
+        Précédent : {data?.caMoisPrec.toLocaleString("fr-FR")} DH
       </Typography>
 
       <Typography
@@ -74,12 +74,19 @@ const formatMonth = (monthNumber) =>
     .toUpperCase();
 
 export default function LineChartCaMensuel({ data }) {
+    console.log("data",data)
+
   const chartData = (data || []).map((d) => ({
     mois: `${d.mois}`,
-    monthIndex: Number(d.mois) - 1,
-    caMoisActuel: d.caMoisActuel,
-    caMoisPrec: d.caMoisPrec,
-    evolutionPct: d.evolutionPct,
+    monthIndex: Number(d?.mois) - 1 ||0,
+    caMoisActuel: Number(d?.caMoisActuel )||0,
+    caMoisPrec: Number(d?.caMoisPrecedent )||0,
+    evolutionPct: d?.evolutionCaPct ||0,
+    consomMoisAct: d?.consommationMoisActuelle ||0,
+    consomMoisPrec: d?.consommationMoisPrecedente ||0,
+    evolConsomPct: d?.evolutionConsommationPct ||0,
+
+
   }));
 
 

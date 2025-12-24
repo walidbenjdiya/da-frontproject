@@ -29,9 +29,8 @@ export default function KpiCard({
   icon: Icon,
   color = Afriquia.blue,
   trend,
-
-
-
+  hoverBubble,
+  hoverBubbleText,
   subtextcolor,
   subtextvalue,
 
@@ -73,6 +72,117 @@ export default function KpiCard({
         transition: "0.25s all ease",
       }}
     >
+      {hover && hoverBubble && (
+        <Box
+          sx={{
+            position: "absolute",
+            top: -14,
+            right: 12,
+            zIndex: 20,
+
+            px: 2.5,
+            py: 1.8,
+            minWidth: 220,
+
+            borderRadius: 3,
+            lineHeight: 1.4,
+
+            color: isDark ? "#e5e7eb" : "#0f172a",
+
+            background: isDark
+              ? "linear-gradient(180deg, rgba(18,38,60,0.98), rgba(12,26,42,0.96))"
+              : "linear-gradient(180deg, #ffffff, #f8fafc)",
+
+            border: isDark
+              ? "1px solid rgba(255,255,255,0.1)"
+              : "1px solid rgba(0,0,0,0.08)",
+
+            boxShadow: isDark
+              ? "0 14px 40px rgba(0,0,0,0.55)"
+              : "0 14px 36px rgba(0,0,0,0.2)",
+
+            backdropFilter: "blur(14px)",
+
+            animation: "fadeUpScale 0.22s ease-out forwards",
+            transformOrigin: "top right",
+
+            pointerEvents: "none",
+
+            /* 🔥 KEYFRAMES INLINE */
+            "@keyframes fadeUpScale": {
+              from: {
+                opacity: 0,
+                transform: "translateY(6px) scale(0.96)",
+              },
+              to: {
+                opacity: 1,
+                transform: "translateY(0) scale(1)",
+              },
+            },
+          }}
+        >
+          {/* Glow */}
+          <Box
+            sx={{
+              position: "absolute",
+              inset: -1,
+              borderRadius: 3,
+              boxShadow: isDark
+                ? "0 0 0 1px rgba(255,255,255,0.05)"
+                : "0 0 0 1px rgba(0,0,0,0.05)",
+              pointerEvents: "none",
+            }}
+          />
+
+          {/* Arrow */}
+          <Box
+            sx={{
+              position: "absolute",
+              top: -7,
+              right: 26,
+              width: 14,
+              height: 14,
+              transform: "rotate(45deg)",
+              background: isDark
+                ? "linear-gradient(180deg, rgba(18,38,60,0.98), rgba(12,26,42,0.96))"
+                : "linear-gradient(180deg, #ffffff, #f8fafc)",
+              borderLeft: isDark
+                ? "1px solid rgba(255,255,255,0.1)"
+                : "1px solid rgba(0,0,0,0.08)",
+              borderTop: isDark
+                ? "1px solid rgba(255,255,255,0.1)"
+                : "1px solid rgba(0,0,0,0.08)",
+            }}
+          />
+
+          {/* Content */}
+          <Typography
+            sx={{
+              fontSize: 12,
+              opacity: 0.75,
+              fontWeight: 600,
+              mb: 0.5,
+            }}
+          >
+            {hoverBubbleText}
+          </Typography>
+
+          <Typography
+            sx={{
+              fontSize: 16,
+              fontWeight: 800,
+              letterSpacing: "-0.5px",
+            }}
+          >
+            {typeof hoverBubble === "number"
+              ? hoverBubble.toLocaleString("fr-FR")
+              : hoverBubble}
+          </Typography>
+        </Box>
+      )}
+
+
+
       {/* Hover top border */}
       <Box
         sx={{
@@ -125,29 +235,29 @@ export default function KpiCard({
 
         <Box >
           <Typography variant="h5" sx={{ fontWeight: 700 }}>
-          {value} 
-        </Typography>
+            {value}
+          </Typography>
 
-        {trend && (
-          <Box
-            sx={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 0.5,
-              px: 1,
-              py: 0.3,
-              mt: 0.5,
-              borderRadius: "12px",
-              fontSize: 11,
-              fontWeight: "bold",
-              color: isPositive ? Afriquia.green : Afriquia.red,
-              bgcolor: isPositive ? `${Afriquia.green}15` : `${Afriquia.red}15`,
+          {trend && (
+            <Box
+              sx={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 0.5,
+                px: 1,
+                py: 0.3,
+                mt: 0.5,
+                borderRadius: "12px",
+                fontSize: 11,
+                fontWeight: "bold",
+                color: isPositive ? Afriquia.green : Afriquia.red,
+                bgcolor: isPositive ? `${Afriquia.green}15` : `${Afriquia.red}15`,
 
-            }}
-          >
-            {trend}
-          </Box>
-        )}
+              }}
+            >
+              {trend}
+            </Box>
+          )}
 
         </Box>
         <Box
