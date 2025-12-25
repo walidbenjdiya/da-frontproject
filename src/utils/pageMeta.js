@@ -30,7 +30,7 @@ export function getPageMeta(pathname) {
       subtitle = "Analyse Prédictive & Simulation";
       break;
 
-    case "/monetique/recommendation":
+    case "/monetique/recommandation":
       title = "Recommandations IA";
       subtitle = "Suggestions intelligentes pour optimiser les limites de cartes et réduire les risques";
       break;
