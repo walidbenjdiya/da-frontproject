@@ -16,6 +16,7 @@
     "@mui/icons-material": "^7.3.5",
     "@mui/material": "^7.3.5",
     "formik": "^2.4.9",
+    "keycloak-js": "^26.2.2",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.553.0",
     "react": "^19.2.0",

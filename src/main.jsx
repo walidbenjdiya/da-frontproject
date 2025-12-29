@@ -7,6 +7,7 @@ import { ThemeProviderWrapper } from "./context/ThemeContext.jsx";
 
 
 import { BrowserRouter } from "react-router-dom";
+import KeycloakProvider from './keycloak/KeycloakProvider.jsx';
 //import theme from "./theme";
 //import  GlobalStyles  from "./theme/globalStyles.jsx";
 
@@ -14,9 +15,11 @@ import { BrowserRouter } from "react-router-dom";
 createRoot(document.getElementById('root')).render(
     <StrictMode>
       <BrowserRouter>
-        <ThemeProviderWrapper>
-        <App />
-        </ThemeProviderWrapper>
+        <KeycloakProvider>
+          <ThemeProviderWrapper>
+            <App />
+          </ThemeProviderWrapper>
+        </KeycloakProvider>
       </BrowserRouter>
     </StrictMode>
 )

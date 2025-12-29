@@ -1,5 +1,5 @@
 // src/utils/apiHelperFeed.js
-
+import keycloak from "../keycloak/keycloak";
 // 🔵 FeedCall BASE URL
 const FEED_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -13,6 +13,7 @@ export async function feedFetcher(url, options = {}) {
     const res = await fetch(finalUrl, {
       ...options,
       headers: {
+        Authorization: `Bearer ${keycloak.token}`,
         "Content-Type": "application/json",
         "ngrok-skip-browser-warning": "true", // REQUIRED for ngrok
         ...(options.headers || {}),
@@ -24,7 +25,7 @@ export async function feedFetcher(url, options = {}) {
       console.error("❌ FEEDCall API Error:", text);
       throw new Error(`HTTP ${res.status}: ${text}`);
     }
-
+    console.log('/////////////'+res);
     return await res.json();
   } catch (err) {
     console.error("🚨 FEEDCall fetcher failed:", err);

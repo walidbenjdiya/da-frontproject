@@ -15,6 +15,9 @@ import {
   useMediaQuery,
   Typography,
   Switch,
+  Menu,
+  MenuItem,
+  Tooltip,
 } from "@mui/material";
 
 import {
@@ -33,6 +36,7 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
+
 import { usePayMode } from "../../context/PayModeContext";
 import logoMonetique from "../../assets/logo/Afr.png";
 import logoGaz from "../../assets/logo/afriquia-gaz-logo.png";
@@ -45,7 +49,8 @@ import { useLocation } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { getPageMeta } from "../../utils/pageMeta";
 import { styled } from "@mui/material/styles";
-
+import Logout from '@mui/icons-material/Logout';
+import keycloak from "../../keycloak/keycloak";
 
 /* ------------------------------------------------------------------
    CUSTOM SWITCH — Rounded, glowing, Afriquia-style
@@ -151,6 +156,16 @@ export default function Header({
     { path: "/monetique/prevision", label: "Prévisions", icon: LineChart },
     { path: "/monetique/chatbot", label: "Assistant IA", icon: MessageCircle },
   ];
+  const [anchorEl, setAnchorEl] = useState(null);
+  const open = Boolean(anchorEl);
+   const handleClick = (event) => setAnchorEl(event.currentTarget);
+  
+const handleClose = () => {
+    setAnchorEl(null);
+  };
+  
+  const handleLogout=() => keycloak.logout();
+
 
 
   return (
@@ -352,7 +367,7 @@ export default function Header({
               </IconButton>
 
               {/* USER AVATAR */}
-              <Avatar
+              {/* <Avatar
                 sx={{
                   width: 36,
                   height: 36,
@@ -361,7 +376,74 @@ export default function Header({
                 }}
               >
                 U
-              </Avatar>
+              </Avatar> */}
+              ///
+              
+      <Box sx={{ display: 'flex', alignItems: 'center', textAlign: 'center' }}>
+        
+        <Tooltip title="Account settings">
+          <IconButton
+            onClick={handleClick}
+            size="small"
+            sx={{ ml: 2 }}
+            aria-controls={open ? 'account-menu' : undefined}
+            aria-haspopup="true"
+            aria-expanded={open ? 'true' : undefined}
+          >
+            <Avatar sx={{ width: 32, height: 32 }}>M</Avatar>
+          </IconButton>
+        </Tooltip>
+      </Box>
+      <Menu
+        anchorEl={anchorEl}
+        id="account-menu"
+        open={open}
+        onClose={handleClose}
+        
+        slotProps={{
+          paper: {
+            elevation: 0,
+            sx: {
+              overflow: 'visible',
+              filter: 'drop-shadow(0px 2px 8px rgba(0,0,0,0.32))',
+              mt: 1.5,
+              '& .MuiAvatar-root': {
+                width: 32,
+                height: 32,
+                ml: -0.5,
+                mr: 1,
+              },
+              '&::before': {
+                content: '""',
+                display: 'block',
+                position: 'absolute',
+                top: 0,
+                right: 14,
+                width: 10,
+                height: 10,
+                bgcolor: 'background.paper',
+                transform: 'translateY(-50%) rotate(45deg)',
+                zIndex: 0,
+              },
+            },
+          },
+        }}
+        transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+        anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+      >
+        
+        
+        
+        
+        <MenuItem onClick={handleLogout}>
+          <ListItemIcon>
+            <Logout fontSize="small" />
+          </ListItemIcon>
+          Logout
+        </MenuItem>
+      </Menu>
+    
+              ///
             </Box>
           </Toolbar>
         </AppBar>

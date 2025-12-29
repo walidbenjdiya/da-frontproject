@@ -1,6 +1,6 @@
 // src/App.jsx
 import React, { useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { ThemeProviderWrapper } from "./context/ThemeContext";
 import { useAppTheme } from "./context/ThemeContext";
 import { showLoader, hideLoader } from "./utils/LoadingScreenManager";
@@ -46,7 +46,7 @@ function AppContent() {
 
   return (
       <Routes>
-        <Route path="/" element={<Login />} />
+        <Route path="/" element={<Navigate to="/monetique" replace />} />
 
         {/* {AfriquiaGazRoutes()} */}
         {AfriquiaMonetiqueRoutes()}
