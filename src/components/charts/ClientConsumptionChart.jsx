@@ -98,7 +98,7 @@ export default function ClientConsumptionChart() {
           color: isDark ? "#E9F1FA" : "#0B2545",
         }}
       >
-        Consommation par Client ({previousYear} vs {currentYear})
+        Variation du CA Par Client  ({previousYear} vs {currentYear})
       </div>
 
       <ResponsiveContainer width="100%" height="100%">

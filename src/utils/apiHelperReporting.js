@@ -1,6 +1,6 @@
 // src/utils/api.js
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const BASE_URL = import.meta.env.VITE_API_BASE_URL_reporing;
 
 // ⛑ Safe fetch wrapper (no token)
 export async function fetcher(url, options = {}) {

@@ -1,16 +1,33 @@
-# React + Vite
+# Afriquia Monétique Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Dashboard web de supervision monétique pour Afriquia, permettant le suivi des KPIs financiers, des alertes, des recommandations IA et de la cartographie des stations.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🧠 Stack Technique
 
-## React Compiler
+- Frontend : React + Vite
+- UI : MUI (sx only)
+- Charts : Recharts
+- Maps : React-Leaflet / Leaflet
+- Icons : Lucide-react
+- Containerisation : Docker
+- Node : >= 18
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🚀 Démarrage en local (DEV)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prérequis
+- Node.js 22.17.0
+- npm
+
+### Installation
+
+```bash
+npm install
+
+
+### Installation
+npm run dev
+

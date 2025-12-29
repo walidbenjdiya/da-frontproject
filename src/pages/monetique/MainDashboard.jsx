@@ -79,31 +79,17 @@ export default function MainDashboard() {
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [payMode, setPayMode] = useState("post");
   const [kpisGlobal, setKpisGlobal] = useState(null);
-  const [kpisClient, setKpisClient] = useState(null);
 
 
   // "prepay" | "postpay"
   const { title: resolvedTitle, subtitle: resolvedSubtitle, breadcrumb } =
     getPageMeta(location.pathname);
-  // 1️⃣ GLOBAL KPIs
-  // const { data: kpisGlobal, error: globalError, isLoading: globalLoading } = useSWR(
-  //   "/api/post/kpi-global",
-  //   fetcher,
-  //   optionsSwr
-  // );
-
-  // 2️⃣ CLIENT KPI
-
 
   useEffect(() => {
-    async function load() {
-      const data = await loadKpisGlobal();
-      setKpisGlobal(data);
-    }
-    async function loadKpisGlobal() {
+
+      async function loadKpisGlobal() {
       const result = await request("/api/post/kpi-global");
-      const resultListClient = await request("/api/post/kpi-global");
-      setKpisClient(resultListClient);
+   
       setKpisGlobal(result);
       if (!result || result.error) {
         console.error("Failed to load KPI Global:", result?.error);
@@ -113,22 +99,17 @@ export default function MainDashboard() {
       return result;
 
     }
-    load();
+    // async function load() {
+    //   const data = await loadKpisGlobal();
+    //   setKpisGlobal(data);
+    // }
+  
+    //load();
     loadKpisGlobal()
 
   }, []);
 
-  async function loadKpisGlobal() {
-    const result = await request("/api/post/kpi-global");
-    setKpisGlobal(result);
-    if (!result || result.error) {
-      console.error("❌ Failed to load KPI Global:", result?.error);
-      return null;
-    }
 
-    return result;
-
-  }
 
   // SAFE extraction with fallback values
   const CHIFFRE_AFFAIRE = Number(kpisGlobal?.chiffreAffaire) || 0;
@@ -141,22 +122,20 @@ export default function MainDashboard() {
   const PCT_ANNEE_VS_ANNEE_PRC = Number(kpisGlobal?.pctAnneeActAnneePrc) || 0;
   const PCT_CARTES_ACTIVES = Number(kpisGlobal?.pctCartesActives) || 0;
   const PCT_CLIENTS_RISQUE = Number(kpisGlobal?.pctClientsRisque) || 0;
+  //new ones 
+const CHIFFRE_AFFAIRE_ANNEE_PRC =
+  Number(kpisGlobal?.chiffreAffaireAnnPrc) || 0;
+
+const NB_CLIENTS_TX_24_MOIS =
+  Number(kpisGlobal?.nbClientsTx24mois) || 0;
+
+const NB_CLIENTS_AVEC_CARTE_ACTIVE =
+  Number(
+    kpisGlobal?.nbClientsAvecAuMoinsUneCarteStatusActif
+  ) || 0;
 
 
 
-
-  const points = [
-    { lat: 40.7128, lng: -74.0060, title: "New York", description: "City in USA" },
-    { lat: 34.0522, lng: -118.2437, title: "Los Angeles", description: "City in USA" },
-    { lat: 51.5074, lng: -0.1278, title: "London", description: "Capital of UK" },
-    { lat: 48.8566, lng: 2.3522, title: "Paris", description: "Capital of France" },
-    { lat: 35.6895, lng: 139.6917, title: "Tokyo", description: "Capital of Japan" },
-    { lat: 37.7749, lng: -122.4194, title: "San Francisco", description: "City in USA" },
-    { lat: -33.8688, lng: 151.2093, title: "Sydney", description: "City in Australia" },
-    { lat: 52.5200, lng: 13.4050, title: "Berlin", description: "Capital of Germany" },
-    { lat: 41.9028, lng: 12.4964, title: "Rome", description: "Capital of Italy" },
-    { lat: 19.4326, lng: -99.1332, title: "Mexico City", description: "Capital of Mexico" }
-  ];
 
 
   // KPI cards
@@ -170,6 +149,9 @@ export default function MainDashboard() {
           separator=" "
         />
       ),
+      hoverBubble:NB_CLIENTS_AVEC_CARTE_ACTIVE,
+      hoverBubbleText:"NBR Client Carte Active",
+
       subtext: ` cartes actives`,
       subtextcolor:
         PCT_CARTES_ACTIVES > 0
@@ -193,6 +175,10 @@ export default function MainDashboard() {
           separator=" "
         />
       ),
+      // hoverBubble:NB_CLIENTS_AVEC_CARTE_ACTIVE,
+      // hoverBubbleText:"NBR Client Carte Active",
+
+
       subtext: `nouveaux`,
       subtextcolor:
         NB_CLIENTS_NOUVEAUX > 0
@@ -216,6 +202,9 @@ export default function MainDashboard() {
           separator=" "
         />
       ),
+      hoverBubble:NB_CLIENTS_TX_24_MOIS,
+      hoverBubbleText:"NBR Client",
+
 
       subtext: `% du total`,
       subtextvalue: PCT_CLIENTS_RISQUE.toFixed(1),
@@ -235,6 +224,9 @@ export default function MainDashboard() {
           suffix="MAD"
         />
       ),
+      hoverBubble:`${CHIFFRE_AFFAIRE_ANNEE_PRC} MAD`,
+      hoverBubbleText:"CHIFFRE AFFAIRE ANNEE PRC",
+
       subtext: ` vs année précédente`,
       subtextcolor:
         PCT_ANNEE_VS_ANNEE_PRC > 0
@@ -469,29 +461,14 @@ export default function MainDashboard() {
             }}
           >
             {/* LOADING STATE */}
-            {!points && (
-              <Box
-                sx={{
-                  position: "absolute",
-                  inset: 0,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  zIndex: 1,
-                }}
-              >
-                <CircularProgress
-                  size={32}
-                  thickness={4}
-                  sx={{ color: "text.secondary" }}
-                />
-              </Box>
-            )}
+            
+             
+            
 
             {/* MAP (only when ready) */}
-            {Array.isArray(points) && (
-              <Map points={points} />
-            )}
+            
+              <Map  />
+            
           </Box>
 
 
